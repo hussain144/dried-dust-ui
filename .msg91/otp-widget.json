@@ -1,0 +1,28 @@
+{
+  "skill": "otp-widget-builder",
+  "widget": "otp",
+  "version": "2.0.0",
+  "generated": "2026-12-12",
+  "contractHash": "d0122b277ce2cc6c",
+  "versionUrl": "https://verify.msg91.com/skill/version.json",
+  "releaseNotesUrl": "https://verify.msg91.com/skill/CHANGELOG.txt",
+  "integration": [
+    {
+      "path": "src/app/msg91-otp-core.js",
+      "sha256": "79fb92e99512723605aa617270773a649edcebcb68ea5a7c1149fb93966ec1d1"
+    },
+    {
+      "path": "src/app/msg91-otp.service.ts",
+      "sha256": "a5b327e57a30432359d118faa2ef12d3ade729c8bf02960675451be82a2aa1c6"
+    },
+    {
+      "path": "src/app/msg91-widget.config.ts",
+      "sha256": "1eb92c6812f2b0fa56be587cae55d5719ff1656216555bb330a17d091430f51d"
+    },
+    {
+      "path": "src/app/msg91-otp-core.d.ts",
+      "sha256": "f20557dd67618eed14940a25af11f9e841d74b1511a48ace78bee7dceaf6ebf7"
+    }
+  ],
+  "check": "curl -fsSL https://verify.msg91.com/skill/check-version.js -o check-version.mjs && node check-version.mjs"
+}

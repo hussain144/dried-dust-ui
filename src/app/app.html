@@ -1,0 +1,222 @@
+<div class="announcement">Purely dried. Honestly made. <span>Free delivery on orders above ₹799</span></div>
+
+<header class="site-header">
+  <a class="brand" href="#" (click)="selectCategory('All powders')">
+    <img src="/assets/dried-dust-logo.jpeg" alt="Dried Dust logo">
+    <span class="brand-name">dried <b>dust</b><small>PURE. SIMPLE. EARTH-GROWN.</small></span>
+  </a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="#shop">Shop all</a><a href="#story">Our story</a><a href="#promise">Our promise</a>
+  </nav>
+  <div class="header-actions">
+    <button class="icon-button search-trigger" aria-label="Search powders" (click)="findPowder()"><span>⌕</span></button>
+    <button *ngIf="session" class="text-button account-button" (click)="openOrders()">My orders</button>
+    <button class="text-button account-button" (click)="session ? logout() : openLogin()">{{ session ? 'Sign out' : 'Sign in' }}</button>
+    <button class="icon-button cart-trigger" aria-label="Open shopping bag" (click)="isCartOpen = true"><span>♧</span><i>{{ cartCount }}</i></button>
+  </div>
+</header>
+
+<main *ngIf="!isAdminView">
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow"><span class="sun-mark">✳</span> THE BEAUTY OF LESS, THE GOODNESS OF MORE</p>
+      <h1>Nature, at its<br><em>most honest.</em></h1>
+      <p class="hero-copy">Single-ingredient powders, made slowly from the things the earth grows beautifully.</p>
+      <a class="button button-dark" href="#shop">Find your everyday <span>↗</span></a>
+      <div class="hero-proof"><span class="mini-seal">100%</span><span>Nothing added.<br><b>Nothing hidden.</b></span></div>
+    </div>
+    <div class="hero-art">
+      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+      <img class="hero-logo" src="/assets/dried-dust-logo.jpeg" alt="The Dried Dust botanical emblem">
+      <span class="floating-note note-top">PURE BY NATURE</span><span class="floating-note note-bottom">A LITTLE EARTH, IN EVERY JAR</span>
+    </div>
+    <div class="hero-index">01 <span>—</span> A quieter kind of good</div>
+  </section>
+
+  <section class="trust-strip" id="promise">
+    <div><span class="trust-icon">✳</span><b>One ingredient only</b><small>Just the good stuff</small></div>
+    <div><span class="trust-icon">◉</span><b>Gently air-dried</b><small>Carefully made in small batches</small></div>
+    <div><span class="trust-icon">♧</span><b>Nothing artificial</b><small>No fillers, colours or preservatives</small></div>
+    <div><span class="trust-icon">⌂</span><b>Made with care</b><small>From our hands to your home</small></div>
+  </section>
+
+  <section class="shop-section" id="shop">
+    <div class="section-heading">
+      <div><p class="eyebrow">YOUR CUPBOARD, REIMAGINED</p><h2>A good thing,<br><em>in its own time.</em></h2></div>
+      <p class="section-note">A small collection of honest powders.<br>Choose what feels right for you.</p>
+    </div>
+    <div class="shop-controls">
+      <div class="category-tabs">
+        <button *ngFor="let category of categories" [class.active]="activeCategory === category" (click)="selectCategory(category)">{{ category }}</button>
+      </div>
+      <label class="search-box"><span>⌕</span><input aria-label="Search products" placeholder="Find your powder" [(ngModel)]="searchTerm"></label>
+    </div>
+    <div class="connection-note" *ngIf="connectionMessage"><span>✳</span> {{ connectionMessage }}</div>
+    <p class="loading-note" *ngIf="isLoading">Gathering the good things…</p>
+    <div class="product-grid">
+      <article class="product-card" *ngFor="let product of visibleProducts; let i = index">
+        <div class="product-image" [class.tint-rose]="i % 3 === 0" [class.tint-green]="i % 3 === 1" [class.tint-gold]="i % 3 === 2">
+          <img [src]="product.imageUrl" [alt]="product.name" loading="lazy">
+          <span class="product-badge" *ngIf="product.badge">{{ product.badge }}</span>
+          <button class="quick-add" (click)="addToCart(product)" [attr.aria-label]="'Add ' + product.name + ' to bag'">+</button>
+        </div>
+        <div class="product-info"><div><p class="product-category">{{ product.category }}</p><h3>{{ product.name }}</h3></div><span class="product-weight">{{ product.weight }}</span></div>
+        <p class="product-description">{{ product.description }}</p>
+        <div class="product-buy"><div class="price"><strong>₹{{ priceOf(product) }}</strong><del *ngIf="product.offerPrice && product.offerPrice < product.price">₹{{ product.price }}</del></div><button (click)="addToCart(product)">Add to bag <span>↗</span></button></div>
+      </article>
+    </div>
+    <p class="empty-note" *ngIf="!isLoading && visibleProducts.length === 0">No powders found just yet. Try another search.</p>
+    <div class="shop-footnote"><span>✳</span> Every batch is a little different. That's how nature likes it.</div>
+  </section>
+
+  <section class="story-section" id="story">
+    <div class="story-image"><img src="/assets/dried-dust-logo.jpeg" alt="Dried Dust emblem"><span>GOODNESS, WITHOUT THE NOISE</span></div>
+    <div class="story-copy"><p class="eyebrow">A THOUGHTFUL LITTLE THING</p><h2>Less processing.<br><em>More meaning.</em></h2><p>We believe the best things don't need much done to them. So we start with real ingredients, dry them gently, and make powders just as nature intended.</p><a href="#shop">Meet the collection <span>↗</span></a></div>
+  </section>
+
+  <section class="closing-note"><span class="closing-flower">✳</span><p>A good thing, made gently.</p><h2>Let the earth<br><em>do the talking.</em></h2><a href="#shop">Shop the little things <span>↗</span></a></section>
+</main>
+
+<main class="admin-page" *ngIf="isAdminView">
+  <div class="admin-heading"><div><p class="eyebrow">YOUR LITTLE CORNER OF THE SHOP</p><h1>Inventory, <em>with care.</em></h1><p>Update your collection, prices, offers and stock.</p></div><button class="button button-dark" (click)="isAdminView = false">Back to shop ↗</button></div>
+  <div class="admin-notice" *ngIf="adminMessage">{{ adminMessage }}</div><div class="admin-error" *ngIf="adminError">{{ adminError }}</div>
+  <div class="admin-layout">
+    <form class="product-form" (ngSubmit)="saveProduct()">
+      <div class="form-heading"><h2>{{ editingId ? 'Edit powder' : 'Add a powder' }}</h2><button type="button" class="quiet-button" (click)="newProduct()">Clear</button></div>
+      <label>Product name<input name="name" [(ngModel)]="productDraft.name" required placeholder="e.g. Amla Fruit Powder"></label>
+      <label>Category<select name="category" [(ngModel)]="productDraft.category"><option *ngFor="let category of categories.slice(1)" [value]="category">{{ category }}</option></select></label>
+      <label>Description<textarea name="description" [(ngModel)]="productDraft.description" rows="3" placeholder="Tell people what makes it special"></textarea></label>
+      <div class="form-row"><label>Price (₹)<input type="number" min="1" name="price" [(ngModel)]="productDraft.price" required></label><label>Offer price (₹)<input type="number" min="0" name="offerPrice" [(ngModel)]="productDraft.offerPrice"></label></div>
+      <div class="form-row"><label>Pack size<input name="weight" [(ngModel)]="productDraft.weight"></label><label>Stock<input type="number" min="0" name="stock" [(ngModel)]="productDraft.stock"></label></div>
+      <label>Product image<input name="imageUrl" [(ngModel)]="productDraft.imageUrl" placeholder="Image URL or upload below"></label>
+      <label class="upload-field">Upload an image<input type="file" accept="image/*" (change)="uploadImage($event)"><small>{{ uploadBusy ? 'Uploading image…' : 'JPG, PNG or WebP' }}</small></label>
+      <button class="button button-dark save-product" type="submit">{{ editingId ? 'Save changes' : 'Add to inventory' }} <span>↗</span></button>
+    </form>
+    <div class="inventory-panel"><div class="inventory-title"><h2>Your powders</h2><span>{{ products.length }} products</span></div><article class="inventory-item" *ngFor="let product of products"><img [src]="product.imageUrl" [alt]="product.name"><div class="inventory-detail"><b>{{ product.name }}</b><span>{{ product.weight }} · {{ product.stock }} in stock</span></div><div class="inventory-price"><b>₹{{ priceOf(product) }}</b><del *ngIf="product.offerPrice">₹{{ product.price }}</del></div><button class="quiet-button" (click)="startEdit(product)">Edit</button></article>
+      <form class="delivery-form" (ngSubmit)="saveSettings()"><h3>Delivery charges</h3><div class="form-row"><label>Standard delivery (₹)<input type="number" min="0" name="deliveryCharge" [(ngModel)]="settingsDraft.deliveryCharge" required></label><label>Free delivery above (₹)<input type="number" min="0" name="freeDeliveryThreshold" [(ngModel)]="settingsDraft.freeDeliveryThreshold" required></label></div><button class="quiet-button" type="submit">Save delivery settings ↗</button></form>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer"><a class="footer-brand" href="#">dried <b>dust</b></a><p>Pure. Simple. Earth-grown.</p><span>© 2026 Dried Dust · Made thoughtfully in India</span><button *ngIf="session?.role === 'ADMIN'" class="admin-link" (click)="goToAdmin()">Inventory admin ↗</button></footer>
+
+<div class="overlay" *ngIf="isCartOpen" (click)="isCartOpen = false">
+  <aside class="cart-panel" (click)="$event.stopPropagation()"><div class="panel-heading"><div><p class="eyebrow">A LITTLE SOMETHING GOOD</p><h2>Your bag <span>({{ cartCount }})</span></h2></div><button class="close-button" aria-label="Close bag" (click)="isCartOpen = false">×</button></div>
+    <p class="checkout-error" *ngIf="checkoutError">{{ checkoutError }}</p>
+    <div class="cart-items" *ngIf="cart.length; else emptyCart"><article class="cart-item" *ngFor="let item of cart"><img [src]="item.product.imageUrl" [alt]="item.product.name"><div class="cart-item-info"><h3>{{ item.product.name }}</h3><span>{{ item.product.weight }} · ₹{{ priceOf(item.product) }}</span><div class="quantity-control"><button aria-label="Remove one" (click)="changeQuantity(item, -1)">−</button><span>{{ item.quantity }}</span><button aria-label="Add one" (click)="changeQuantity(item, 1)">+</button></div></div><b>₹{{ priceOf(item.product) * item.quantity }}</b></article></div>
+    <ng-template #emptyCart><div *ngIf="whatsappCheckoutUrl; else noOrder" class="order-success"><span>✳</span><p class="eyebrow">YOUR GOOD THING IS ON ITS WAY</p><h3>Order #{{ whatsappOrderId }} is saved.</h3><p>Open WhatsApp to confirm your order and arrange payment with us.</p><a class="button button-dark" [href]="whatsappCheckoutUrl" target="_blank" rel="noopener noreferrer">Continue on WhatsApp ↗</a><button class="continue-shopping" (click)="isCartOpen = false">Continue browsing</button></div><ng-template #noOrder><div class="empty-cart"><span>✳</span><h3>Your bag is taking a little rest.</h3><p>Find something lovely for your everyday.</p><button class="button button-dark" (click)="isCartOpen = false">Explore powders</button></div></ng-template></ng-template>
+    <div class="cart-summary" *ngIf="cart.length"><div><span>Subtotal</span><b>₹{{ subtotal }}</b></div><div><span>Delivery</span><b>{{ deliveryCharge ? '₹' + deliveryCharge : 'On us' }}</b></div><div class="total-row"><span>Total</span><b>₹{{ total }}</b></div><p>Payment is arranged with us on WhatsApp after you place your order.</p><button class="button button-dark checkout-button" (click)="checkout()">Continue on WhatsApp <span>↗</span></button><button class="continue-shopping" (click)="isCartOpen = false">A little more browsing</button></div>
+  </aside>
+</div>
+
+<div class="overlay modal-overlay" *ngIf="isLoginOpen" (click)="closeLogin()">
+  <section class="login-panel" (click)="$event.stopPropagation()">
+    <button class="close-button login-close" aria-label="Close sign in" (click)="closeLogin()">×</button>
+    <img src="/assets/dried-dust-logo.jpeg" alt="" class="login-logo">
+    <p class="eyebrow">{{ otpActive ? 'A QUIETLY SECURE SIGN IN' : 'WELCOME TO THE LITTLE THINGS' }}</p>
+    <h2 *ngIf="!otpActive">{{ authMode === 'login' ? 'Good to have' : authMode === 'register' ? 'A little more' : authMode === 'reset' ? 'A fresh start' : 'Find your way' }}<br>
+      <em>{{ authMode === 'login' ? 'you here.' : authMode === 'register' ? 'goodness.' : authMode === 'reset' ? 'for your account.' : 'back to us.' }}</em>
+    </h2>
+    <h2 *ngIf="otpActive">Good to have<br><em>you here.</em></h2>
+    <p class="login-copy" *ngIf="!otpActive">
+      {{ authMode === 'login' ? 'Sign in to keep track of your orders and shop your favourites.' :
+        authMode === 'register' ? 'Create an account to save your orders and shop your favourites.' :
+        authMode === 'reset' ? 'Choose a new password for your account.' :
+        authMode === 'resend' ? 'We’ll send you a fresh link to verify your email address.' :
+        'We’ll email you a secure link to continue.' }}
+    </p>
+    <p class="login-copy" *ngIf="otpActive">Use a one-time code to continue to your orders.</p>
+    <form *ngIf="!otpActive" (ngSubmit)="login()">
+      <label *ngIf="authMode !== 'reset'">Email address<input type="email" name="email" [(ngModel)]="email" required placeholder="you@example.com"></label>
+      <label *ngIf="authMode === 'login' || authMode === 'register' || authMode === 'reset'">Password
+        <input type="password" name="password" [(ngModel)]="password" required [attr.minlength]="authMode === 'register' || authMode === 'reset' ? 8 : null" [placeholder]="authMode === 'reset' ? 'At least 8 characters' : 'Your password'">
+      </label>
+      <p class="login-message" *ngIf="authMessage">{{ authMessage }}</p>
+      <p class="login-error" *ngIf="authError">{{ authError }}</p>
+      <button class="button button-dark login-submit" type="submit" [disabled]="authBusy">
+        {{ authBusy ? 'Just a moment…' : authMode === 'login' ? 'Sign in' : authMode === 'register' ? 'Create account' : authMode === 'reset' ? 'Save new password' : 'Send email link' }}
+        <span>↗</span>
+      </button>
+    </form>
+    <div class="otp-login" *ngIf="authMode === 'login' && !otpActive">
+      <div class="otp-divider"><span>OR</span></div>
+      <button class="button button-outline otp-button" type="button" (click)="openOtpLogin()">
+        Continue with OTP <span>↗</span>
+      </button>
+    </div>
+    <section class="otp-flow" *ngIf="otpActive" aria-live="polite">
+      <div #captchaContainer class="otp-captcha-slot" [class.otp-captcha-visible]="otpState?.phase === 'identifier' && otpState?.settings?.uiAllowed && otpState?.captcha?.mode === 'visible' && !otpWidgetLoading"></div>
+      <ng-container *ngIf="otpState as state">
+        <p class="otp-progress" *ngIf="state.phase === 'loading' || otpWidgetLoading">Loading your secure sign-in options…</p>
+        <p class="otp-progress" *ngIf="state.phase === 'truecaller'">Checking with Truecaller. You can continue with a code if verification is unavailable.</p>
+        <p class="otp-progress" *ngIf="otpVerifying">Checking your verified identity with MSG91…</p>
+        <p class="otp-expired" *ngIf="otpExpired" role="status">This verification has expired. Use a resend option or start again.</p>
+        <p class="otp-error" *ngIf="otpError && resendStatus !== 'failed'" role="alert">{{ otpError }}</p>
+        <ng-container *ngIf="state.settings as settings">
+          <p class="otp-error" *ngIf="!settings.uiAllowed" role="alert">This verification widget cannot be shown in this embedded page.</p>
+          <ng-container *ngIf="state.phase === 'identifier' && settings.uiAllowed && !otpWidgetLoading">
+            <div class="otp-methods" *ngIf="settings.showMobile && settings.showEmail" role="group" aria-label="Choose verification method">
+              <button type="button" [class.active]="otpMethod === 'mobile'" [attr.aria-pressed]="otpMethod === 'mobile'" (click)="setOtpMethod('mobile')">Mobile</button>
+              <button type="button" [class.active]="otpMethod === 'email'" [attr.aria-pressed]="otpMethod === 'email'" (click)="setOtpMethod('email')">Email</button>
+            </div>
+            <form class="otp-form" (ngSubmit)="sendOtp()">
+              <label *ngIf="otpMethod === 'mobile' && settings.showMobile" for="otp-identifier">Mobile number
+                <input id="otp-identifier" type="tel" inputmode="tel" name="otpIdentifier" [(ngModel)]="otpIdentifier" required autocomplete="tel" placeholder="Enter your mobile number" [disabled]="state.busy || otpVerifying">
+              </label>
+              <label *ngIf="otpMethod === 'email' && settings.showEmail" for="otp-identifier">Email address
+                <input id="otp-identifier" type="email" name="otpIdentifier" [(ngModel)]="otpIdentifier" required autocomplete="email" placeholder="you@example.com" [disabled]="state.busy || otpVerifying">
+              </label>
+              <p class="otp-country" *ngIf="otpMethod === 'mobile'">Country calling code: {{ defaultPhoneCountryCode }}</p>
+              <button class="button button-dark otp-submit" type="submit" [disabled]="state.busy || otpVerifying || !isOtpIdentifierValid">
+                {{ state.busy ? 'Sending…' : 'Send verification' }} <span>↗</span>
+              </button>
+            </form>
+            <p class="otp-help" *ngIf="state.captcha.awaitingUser">Complete the captcha above, then send again.</p>
+            <p class="captcha-credit" *ngIf="settings.captchaProvider === 'recaptcha' || settings.captchaProvider === 'recaptcha-enterprise'">This site is protected by reCAPTCHA.</p>
+          </ng-container>
+          <ng-container *ngIf="state.phase === 'code'">
+            <p class="otp-destination">Verification sent to <strong>{{ state.identifier }}</strong></p>
+            <p class="otp-progress" *ngIf="settings.isMagicLink">Use the secure link we sent you. No code is needed.</p>
+            <form class="otp-form" *ngIf="!settings.isMagicLink && !state.verifyLocked" (ngSubmit)="verifyOtp()">
+              <label for="otp-code">One-time code
+                <input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" name="otpCode" [(ngModel)]="otpCode" required pattern="[0-9]*" [attr.maxlength]="settings.otpLength" [disabled]="state.busy || otpVerifying" placeholder="Enter your code">
+              </label>
+              <button class="button button-dark otp-submit" type="submit" [disabled]="state.busy || otpVerifying || !isOtpCodeValid">
+                {{ state.busy ? 'Verifying…' : 'Verify code' }} <span>↗</span>
+              </button>
+            </form>
+            <p class="otp-error" *ngIf="state.verifyLocked" role="alert">Verification is locked. Please start again.</p>
+            <div class="resend-feedback" *ngIf="resendStatus === 'sending' || resendStatus === 'sent' || resendStatus === 'failed'" [class.failed]="resendStatus === 'failed'">
+              <p *ngIf="resendStatus === 'sending'" role="status">Sending via {{ resendChannelName }}…</p>
+              <p *ngIf="resendStatus === 'sent'" role="status">Sent via {{ resendChannelName }}.</p>
+              <p *ngIf="resendStatus === 'failed'" role="alert">{{ state.error || otpError || 'The resend request failed.' }} Choose a channel to retry.</p>
+            </div>
+            <p class="otp-countdown" *ngIf="state.resend.secondsLeft > 0">Resend available in <strong>{{ state.resend.secondsLeft }}</strong>s</p>
+            <div class="otp-resend-options" *ngIf="resendOptions.length && !resendIsOver">
+              <p>Choose how to resend</p>
+              <button class="button button-outline" type="button" *ngFor="let option of resendOptions" (click)="resendOtp(option)" [disabled]="state.busy || otpVerifying || resendStatus === 'sending'">
+                {{ option.name }}
+              </button>
+            </div>
+            <p class="otp-help" *ngIf="resendIsOver">No further resend options are available for this verification.</p>
+          </ng-container>
+        </ng-container>
+        <div class="otp-complete" *ngIf="state.phase === 'verified' && !otpVerifying && otpError">
+          <button class="button button-outline otp-button" type="button" (click)="restartOtpLogin()">Start a new verification</button>
+        </div>
+      </ng-container>
+      <p class="otp-error" *ngIf="!otpState && otpError" role="alert">{{ otpError }}</p>
+      <button class="mode-switch otp-back" type="button" (click)="backToSignIn()">Back to sign in</button>
+    </section>
+    <p class="login-help" *ngIf="authMode === 'login' && !otpActive">
+      <button class="mode-switch" type="button" (click)="setAuthMode('register')">New here? Create an account</button>
+      <button class="mode-switch auth-secondary-link" type="button" (click)="setAuthMode('request-reset')">Forgot password?</button>
+      <button class="mode-switch auth-secondary-link" type="button" (click)="setAuthMode('resend')">Resend verification email</button>
+    </p>
+    <p class="login-help" *ngIf="authMode !== 'login' && !otpActive">
+      <button class="mode-switch" type="button" (click)="setAuthMode('login')">Back to sign in</button>
+    </p>
+  </section>
+</div>
+
+<div class="overlay" *ngIf="isOrdersOpen" (click)="isOrdersOpen = false"><aside class="cart-panel orders-panel" (click)="$event.stopPropagation()"><div class="panel-heading"><div><p class="eyebrow">A LITTLE UPDATE FROM US</p><h2>Your orders</h2></div><button class="close-button" aria-label="Close orders" (click)="isOrdersOpen = false">×</button></div><p class="orders-error" *ngIf="orderError">{{ orderError }}</p><p class="loading-note" *ngIf="ordersBusy">Looking up your orders…</p><p class="empty-note" *ngIf="!ordersBusy && !orderError && orders.length === 0">No orders just yet. Your next good thing is out there.</p><div class="order-list" *ngIf="!ordersBusy"><article class="order-card" *ngFor="let order of orders"><div class="order-card-head"><b>Order #{{ order.id }}</b><span class="order-status">{{ order.status.replace('_', ' ') }}</span></div><p>{{ order.createdAt | date:'mediumDate' }} · ₹{{ order.total }}</p><div class="order-line" *ngFor="let item of order.items"><span>{{ item.productName }} × {{ item.quantity }}</span><span>₹{{ item.unitPrice * item.quantity }}</span></div></article></div></aside></div>
