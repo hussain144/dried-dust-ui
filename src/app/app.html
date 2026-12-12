@@ -138,7 +138,7 @@
         <span>↗</span>
       </button>
     </form>
-    <div class="otp-login" *ngIf="authMode === 'login' && !otpActive">
+    <div class="otp-login" *ngIf="(authMode === 'login' || authMode === 'register') && !otpActive">
       <div class="otp-divider"><span>OR</span></div>
       <button class="button button-outline otp-button" type="button" (click)="openOtpLogin()">
         Continue with OTP <span>↗</span>
@@ -159,6 +159,8 @@
               <button type="button" [class.active]="otpMethod === 'mobile'" [attr.aria-pressed]="otpMethod === 'mobile'" (click)="setOtpMethod('mobile')">Mobile</button>
               <button type="button" [class.active]="otpMethod === 'email'" [attr.aria-pressed]="otpMethod === 'email'" (click)="setOtpMethod('email')">Email</button>
             </div>
+            <p class="otp-help" *ngIf="settings.isMagicLink">After sending, follow the secure sign-in link. No code entry is needed.</p>
+            <p class="otp-help" *ngIf="!settings.isMagicLink">Send verification first. The code-entry field will appear here after the message is sent.</p>
             <form class="otp-form" (ngSubmit)="sendOtp()">
               <label *ngIf="otpMethod === 'mobile' && settings.showMobile" for="otp-identifier">Mobile number
                 <input id="otp-identifier" type="tel" inputmode="tel" name="otpIdentifier" [(ngModel)]="otpIdentifier" required autocomplete="tel" placeholder="Enter your mobile number" [disabled]="state.busy || otpVerifying">
@@ -179,7 +181,7 @@
             <p class="otp-progress" *ngIf="settings.isMagicLink">Use the secure link we sent you. No code is needed.</p>
             <form class="otp-form" *ngIf="!settings.isMagicLink && !state.verifyLocked" (ngSubmit)="verifyOtp()">
               <label for="otp-code">One-time code
-                <input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" name="otpCode" [(ngModel)]="otpCode" required pattern="[0-9]*" [attr.maxlength]="settings.otpLength" [disabled]="state.busy || otpVerifying" placeholder="Enter your code">
+                <input #otpCodeInput id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" name="otpCode" [(ngModel)]="otpCode" required pattern="[0-9]*" [attr.maxlength]="settings.otpLength" [disabled]="state.busy || otpVerifying" placeholder="Enter your code">
               </label>
               <button class="button button-dark otp-submit" type="submit" [disabled]="state.busy || otpVerifying || !isOtpCodeValid">
                 {{ state.busy ? 'Verifying…' : 'Verify code' }} <span>↗</span>

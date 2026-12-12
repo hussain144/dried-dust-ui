@@ -27,6 +27,8 @@ npm run test:msg91
 3. Deploy. The Vercel build writes that public API URL into the built `app-config.js`; do not put secrets in this variable or in the browser app.
 4. In the Render API settings, set `CORS_ORIGIN` and `FRONTEND_URL` to the exact deployed Vercel origin, such as `https://dried-dust-ui.vercel.app` (no trailing slash), then redeploy the API.
 
+For OTP sign-in, choose **Sign in → Continue with OTP**, select mobile or email, enter the destination, and send verification. The code field appears on the next step and is focused automatically; if the widget is configured for a Magic Link, follow that link instead. Email/password registration uses SMTP email verification links, which is separate from MSG91 OTP sign-in.
+
 The public MSG91 widget ID and widget token are client-side configuration by design. The MSG91 account authkey, database credentials, admin password, and JWT secret belong only in the API environment.
 
 ## MSG91 integration updates

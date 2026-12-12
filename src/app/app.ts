@@ -67,6 +67,7 @@ export class App implements OnInit {
   private readonly changeDetector = inject(ChangeDetectorRef);
   private readonly msg91Otp = inject(Msg91OtpService);
   @ViewChild('captchaContainer') private captchaContainer?: ElementRef<HTMLDivElement>;
+  @ViewChild('otpCodeInput') private otpCodeInput?: ElementRef<HTMLInputElement>;
   readonly apiUrl = API_BASE_URL;
   readonly whatsappNumber = '910000000000';
   products: Product[] = [];
@@ -286,6 +287,14 @@ export class App implements OnInit {
       onChange: (state) => {
         const previousPhase = this.otpState?.phase;
         this.otpState = state;
+        if (state.phase === 'code' && previousPhase !== 'code' && !state.settings?.isMagicLink) {
+          setTimeout(() => {
+            const input = this.otpCodeInput?.nativeElement;
+            if (!input) return;
+            input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            input.focus({ preventScroll: true });
+          });
+        }
         if (state.settings && !this.otpSettingsLoaded) {
           this.otpMethod = state.settings.defaultMethod;
           this.otpIdentifier = this.otpMethod === 'mobile' ? `${this.defaultPhoneCountryCode} ` : '';
