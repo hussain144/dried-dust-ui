@@ -2,11 +2,11 @@
 
 <header class="site-header">
   <a class="brand" href="#" (click)="selectCategory('All powders')">
-    <img src="/assets/dried-dust-logo.jpeg" alt="Dried Dust logo">
+    <img src="/assets/dried-dust-logo.png" alt="Dried Dust logo">
     <span class="brand-name">dried <b>dust</b><small>PURE. SIMPLE. EARTH-GROWN.</small></span>
   </a>
   <nav class="main-nav" aria-label="Main navigation">
-    <a href="#shop">Shop all</a><a href="#story">Our story</a><a href="#promise">Our promise</a>
+    <a href="#shop">Shop all</a><a href="#pour">See the process</a><a href="#story">Our story</a><a href="#promise">Our promise</a>
   </nav>
   <div class="header-actions">
     <button class="icon-button search-trigger" aria-label="Search powders" (click)="findPowder()"><span>⌕</span></button>
@@ -27,7 +27,7 @@
     </div>
     <div class="hero-art">
       <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-      <img class="hero-logo" src="/assets/dried-dust-logo.jpeg" alt="The Dried Dust botanical emblem">
+      <img class="hero-logo" src="/assets/dried-dust-logo.png" alt="The Dried Dust botanical emblem">
       <span class="floating-note note-top">PURE BY NATURE</span><span class="floating-note note-bottom">A LITTLE EARTH, IN EVERY JAR</span>
     </div>
     <div class="hero-index">01 <span>—</span> A quieter kind of good</div>
@@ -38,6 +38,40 @@
     <div><span class="trust-icon">◉</span><b>Gently air-dried</b><small>Carefully made in small batches</small></div>
     <div><span class="trust-icon">♧</span><b>Nothing artificial</b><small>No fillers, colours or preservatives</small></div>
     <div><span class="trust-icon">⌂</span><b>Made with care</b><small>From our hands to your home</small></div>
+  </section>
+
+  <section class="pour-section" id="pour" aria-labelledby="pour-title">
+    <div class="pour-section-heading">
+      <div>
+        <p class="eyebrow"><span class="sun-mark">✳</span> FROM BOTANICALS TO YOUR CUPBOARD</p>
+        <h2 id="pour-title">Goodness,<br><em>in every pour.</em></h2>
+      </div>
+      <p>Little looping moments inspired by the colours, textures and care behind every batch.</p>
+    </div>
+    <div class="pour-carousel" role="group" aria-roledescription="carousel" aria-label="Powder-pouring stories">
+      <div class="pour-scene" [ngClass]="currentPourSlide.theme" role="img" [attr.aria-label]="currentPourSlide.sceneDescription">
+        <div class="scene-glow"></div>
+        <div class="scene-scoop"><span></span></div>
+        <div class="powder-stream"></div>
+        <span class="powder-grain" *ngFor="let particle of pourParticles" [style.left.%]="particle.x" [style.animation-delay.s]="particle.delay"></span>
+        <div class="powder-pile"></div>
+        <div class="pour-bowl"><span></span></div>
+        <span class="scene-caption">A SMALL-BATCH MOMENT</span>
+      </div>
+      <div class="pour-story" aria-live="polite">
+        <p class="eyebrow">{{ currentPourSlide.eyebrow }}</p>
+        <h3>{{ currentPourSlide.title }}</h3>
+        <p>{{ currentPourSlide.copy }}</p>
+        <div class="pour-controls">
+          <button type="button" class="pour-arrow" aria-label="Previous powder story" (click)="previousPourSlide()">←</button>
+          <div class="pour-dots" role="group" aria-label="Choose a powder story">
+            <button type="button" *ngFor="let slide of pourSlides; let i = index" [class.active]="i === activePourSlide" [attr.aria-label]="'Show ' + slide.label + ' story'" [attr.aria-current]="i === activePourSlide ? 'true' : null" (click)="showPourSlide(i)"></button>
+          </div>
+          <span class="pour-count">0{{ activePourSlide + 1 }} <i>/</i> 0{{ pourSlides.length }}</span>
+          <button type="button" class="pour-arrow" aria-label="Next powder story" (click)="nextPourSlide()">→</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="shop-section" id="shop">
@@ -70,7 +104,7 @@
   </section>
 
   <section class="story-section" id="story">
-    <div class="story-image"><img src="/assets/dried-dust-logo.jpeg" alt="Dried Dust emblem"><span>GOODNESS, WITHOUT THE NOISE</span></div>
+    <div class="story-image"><img src="/assets/dried-dust-logo.png" alt="Dried Dust botanical logo"><span>GOODNESS, WITHOUT THE NOISE</span></div>
     <div class="story-copy"><p class="eyebrow">A THOUGHTFUL LITTLE THING</p><h2>Less processing.<br><em>More meaning.</em></h2><p>We believe the best things don't need much done to them. So we start with real ingredients, dry them gently, and make powders just as nature intended.</p><a href="#shop">Meet the collection <span>↗</span></a></div>
   </section>
 
@@ -112,7 +146,7 @@
 <div class="overlay modal-overlay" *ngIf="isLoginOpen" (click)="closeLogin()">
   <section class="login-panel" (click)="$event.stopPropagation()">
     <button class="close-button login-close" aria-label="Close sign in" (click)="closeLogin()">×</button>
-    <img src="/assets/dried-dust-logo.jpeg" alt="" class="login-logo">
+    <img src="/assets/dried-dust-logo.png" alt="" class="login-logo">
     <p class="eyebrow">{{ otpActive ? 'A QUIETLY SECURE SIGN IN' : 'WELCOME TO THE LITTLE THINGS' }}</p>
     <h2 *ngIf="!otpActive">{{ authMode === 'login' ? 'Good to have' : authMode === 'register' ? 'A little more' : authMode === 'reset' ? 'A fresh start' : 'Find your way' }}<br>
       <em>{{ authMode === 'login' ? 'you here.' : authMode === 'register' ? 'goodness.' : authMode === 'reset' ? 'for your account.' : 'back to us.' }}</em>

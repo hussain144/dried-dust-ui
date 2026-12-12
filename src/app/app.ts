@@ -45,6 +45,15 @@ interface MessageResponse {
   message: string;
 }
 
+interface PourSlide {
+  label: string;
+  theme: string;
+  eyebrow: string;
+  title: string;
+  copy: string;
+  sceneDescription: string;
+}
+
 type ResendStatus = 'idle' | 'sending' | 'sent' | 'failed';
 
 const SAMPLE_PRODUCTS: Product[] = [
@@ -74,6 +83,37 @@ export class App implements OnInit {
   cart: CartItem[] = [];
   categories = ['All powders', 'Fruit & vegetable', 'Herbal greens', 'Flowers & botanicals'];
   activeCategory = 'All powders';
+  readonly pourSlides: PourSlide[] = [
+    {
+      label: 'Beetroot',
+      theme: 'pour-beetroot',
+      eyebrow: 'ROOTED, DRIED, FINELY MILLED',
+      title: 'A little beetroot brilliance.',
+      copy: 'Deep berry colour meets a gentle, earthy pour — just one ingredient, made to brighten everyday rituals.',
+      sceneDescription: 'A scoop of berry-red beetroot powder gently pouring into a small bowl.',
+    },
+    {
+      label: 'Moringa',
+      theme: 'pour-moringa',
+      eyebrow: 'LEAF-GREEN AND GENTLY MADE',
+      title: 'A greener kind of good.',
+      copy: 'Soft green leaves, slowly dried and ground into a beautifully simple powder with nothing added.',
+      sceneDescription: 'A scoop of leafy green moringa powder gently pouring into a small bowl.',
+    },
+    {
+      label: 'Rose petal',
+      theme: 'pour-rose',
+      eyebrow: 'A PETAL-SOFT LITTLE RITUAL',
+      title: 'Rose, in its own time.',
+      copy: 'A fragrant botanical moment in blush and rose — thoughtfully prepared in small, honest batches.',
+      sceneDescription: 'A scoop of rosy pink rose petal powder gently pouring into a small bowl.',
+    },
+  ];
+  readonly pourParticles = Array.from({ length: 18 }, (_, index) => ({
+    x: 45 + ((index * 13) % 14),
+    delay: -((index % 6) * 0.28),
+  }));
+  activePourSlide = 0;
   searchTerm = '';
   isCartOpen = false;
   isLoginOpen = false;
@@ -132,6 +172,22 @@ export class App implements OnInit {
       const matchesQuery = !query || `${product.name} ${product.description} ${product.category}`.toLowerCase().includes(query);
       return matchesCategory && matchesQuery;
     });
+  }
+
+  get currentPourSlide(): PourSlide {
+    return this.pourSlides[this.activePourSlide];
+  }
+
+  showPourSlide(index: number): void {
+    if (index >= 0 && index < this.pourSlides.length) this.activePourSlide = index;
+  }
+
+  nextPourSlide(): void {
+    this.activePourSlide = (this.activePourSlide + 1) % this.pourSlides.length;
+  }
+
+  previousPourSlide(): void {
+    this.activePourSlide = (this.activePourSlide - 1 + this.pourSlides.length) % this.pourSlides.length;
   }
 
   get cartCount(): number {
